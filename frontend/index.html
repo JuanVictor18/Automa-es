@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerador de Termo Aditivo</title>
+  <style>
+    /* Reset básico */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #4c83ff, #6ec5ff);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px;
+      max-width: 700px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      animation: fadeIn 0.6s ease;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #333;
+      font-size: 1.8rem;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 15px;
+      font-weight: 500;
+      color: #444;
+    }
+
+    form input {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    form input:focus {
+      border-color: #4c83ff;
+      outline: none;
+      box-shadow: 0 0 5px rgba(76, 131, 255, 0.3);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    button {
+      flex: 1;
+      background: #4c83ff;
+      color: white;
+      font-weight: bold;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #12adb9;
+      transform: translateY(-2px);
+    }
+
+    textarea {
+      width: 100%;
+      height: 220px;
+      margin-top: 25px;
+      padding: 15px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      resize: none;
+      background: #f8f9fa;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Gerador de Termo Aditivo</h2>
+    <form id="docForm">
+      <label>Contrato:
+        <input type="text" id="contrato" placeholder="Ex: 127/2024-SUPLI/GEGCO/AGESPISA">
+      </label>
+      <label>Empresa:
+        <input type="text" id="empresa" placeholder="Digite o nome da empresa">
+      </label>
+      <label>Objeto:
+        <input type="text" id="objeto" placeholder="Ex: fornecimento de passagens aéreas">
+      </label>
+      <label>Processo:
+        <input type="text" id="processo" placeholder="Ex: 0803090-75.2024.8.18.0030">
+      </label>
+      <label>CNPJ:
+        <input type="text" id="cnpj" placeholder="00.000.000/0001-00">
+      </label>
+      <label>Sede:
+        <input type="text" id="sede" placeholder="Ex: Rua tal, nº tal, Centro, Teresina-PI">
+      </label>
+      <label>Cláusula:
+        <input type="text" id="clausula" placeholder="Ex: Cláusula Quarta">
+      </label>
+      <label>Tempo:
+        <input type="text" id="tempo" placeholder="Ex: 12 (doze) meses">
+      </label>
+      <label>Início:
+        <input type="date" id="inicio">
+      </label>
+      <label>Fim:
+        <input type="date" id="fim">
+      </label>
+
+      <div class="btn-group">
+        <button type="button" onclick="gerarTexto()">Gerar Texto</button>
+        <button type="button" onclick="baixarDoc()">Baixar DOCX</button>
+      </div>
+    </form>
+
+    <textarea id="resultado" readonly placeholder="O texto do termo será exibido aqui..."></textarea>
+  </div>
+
+  <script>
+    function gerarTexto() {
+      const contrato = document.getElementById("contrato").value;
+      const empresa = document.getElementById("empresa").value;
+      const objeto = document.getElementById("objeto").value;
+      const processo = document.getElementById("processo").value;
+      const cnpj = document.getElementById("cnpj").value;
+      const sede = document.getElementById("sede").value;
+      const clausula = document.getElementById("clausula").value;
+      const tempo = document.getElementById("tempo").value;
+      const inicio = document.getElementById("inicio").value;
+      const fim = document.getElementById("fim").value;
+
+      const texto = `
+TERMO ADITIVO AO CONTRATO N° ${contrato}, FIRMADO ENTRE A ÁGUAS E ESGOTOS DO PIAUÍ S/A - AGESPISA E A EMPRESA ${empresa}, CUJO OBJETO TRATA DE ${objeto}, PARA PRORROGAÇÃO DOS PRAZOS, CONFORME A LEI N° 13.303/2016. PROCESSO N° ${processo}.
+
+Pelo presente instrumento, a ÁGUAS E ESGOTOS DO PIAUÍ S.A. – AGESPISA [...] CONTRATADA ${empresa}, CNPJ ${cnpj}, com sede ${sede} [...].
+
+CLÁUSULA PRIMEIRA — DOS PRAZOS
+Prorrogado por mais ${tempo}, de ${inicio} até ${fim}.
+
+CLÁUSULA SEGUNDA - DA ALTERAÇÃO
+Permanecem inalteradas as demais cláusulas. 
+
+(datado e assinado digitalmente)
+GARCIAS GUEDES RODRIGUES JÚNIOR
+Diretor-Presidente
+
+(datado e assinado digitalmente)
+LEONARDO SILVA SOUSA
+Diretor Administrativo
+      `;
+
+      document.getElementById("resultado").value = texto.trim();
+    }
+
+    async function baixarDoc() {
+      const dados = {
+        contrato: document.getElementById("contrato").value,
+        empresa: document.getElementById("empresa").value,
+        objeto: document.getElementById("objeto").value,
+        processo: document.getElementById("processo").value,
+        cnpj: document.getElementById("cnpj").value,
+        sede: document.getElementById("sede").value,
+        clausula: document.getElementById("clausula").value,
+        tempo: document.getElementById("tempo").value,
+        inicio: document.getElementById("inicio").value,
+        fim: document.getElementById("fim").value
+      };
+
+      const response = await fetch("/gerar-docx", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dados)
+      });
+
+      if (response.ok) {
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Termo_Aditivo.docx";
+        link.click();
+      } else {
+        alert("Erro ao gerar o documento");
+      }
+    }
+  </script>
+</body>
+</html>
